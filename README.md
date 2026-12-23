@@ -1,6 +1,62 @@
 # Vantage
 
-Vantage is an assessment workbook for network penetration tests. You set the scope, drop in the output of your tools, review what they found, add your proof, and export the report. It is one HTML file. Open `Vantage.html` in a browser; there is nothing to install and no backend.
+Vantage is an assessment workbook for network penetration tests. You set the scope, drop in the output of your tools, review what they found, add your proof, and export the report. It is one HTML file. Open `Vantage.html` in a browser; there is nothing to install and no backend.# Vantage 4.3.2
+
+Released 23 December 2026
+
+Vantage 4 brings a new interface, a Report page and one-click target copying. All earlier features remain.
+
+## New
+
+- **Large port counts:** a coloured bar shows the mix (web, remote access, Windows and files, databases, mail and network, other). Click `+N` for a panel with a port chart, filters and copy.
+- **Names from certificates:** Assets and Hosts now use the name a Windows host gives itself, or the name in its certificate, and show that host's ports. The page always says when a name came from a certificate.
+- **Show more:** long lists end in a button that shows the rest.
+- **Logo:** on the start screen, in the side menu, on the loading screen and in the browser tab.
+- **Interface:** side menu grouped by the stages of a test, day and night themes, and layouts for phone and tablet.
+- **Report page:** live preview of the client report, with a list of what is still missing.
+- **Copy targets by service:** web apps as `http://IP:PORT` or `https://IP:PORT`, everything else as `IP:PORT`. Copy one, a category or all, or save as `.txt`.
+- **Find anything:** `Ctrl K` finds any page, host, port, finding or action.
+- **Undo:** for clearing a note, accepting a finding on every host, removing a target and marking a URL done.
+- **Drag and drop:** reorder proof steps, resize panels, and drop files anywhere to import them.
+
+## Fixed
+
+- Text that was cut off, overlapping or running out of its box, on every page from phone to wide screen, and in the exported HTML reports.
+- The network map opens with every host in view, one disc per subnet.
+- The port filter searches every port, not only the first 500.
+- Port changes past the eighth were left out of the Timeline without saying so.
+- A filter typed while host cards were still being drawn missed some hosts.
+- One host with hundreds of open ports no longer squeezes the rest out of Attack surface.
+- **Assets, open ports:** a name with no ports now says why (no address, not scanned, host down, none open), and a line above the table sums it up. Web ports `httpx` found on sites behind a CDN are now shown; they were left blank before.
+- Every open port in a host row can now be reached. `+N` opens the full list.
+- Clicking a port that has no playbook now copies `IP:PORT`.
+- A port you search for is shown first in its row.
+- On phones, pages open at the top, titles are no longer cut off and the header stays in view.
+- The selection bar no longer covers the last hosts.
+- The ports column no longer disappears on tablets when a scan includes IPv6 hosts.
+- Better labels, contrast and keyboard use.
+
+## Upgrading
+
+1. Export a full backup: **Export > Full backup (JSON)**.
+2. Replace the old `Vantage.html` with the new one, keeping the same name and folder.
+
+Saved sessions carry over.
+
+## Known limits
+
+- Saved sessions, backups and reports are not encrypted.
+- Only the Nmap and testssl.sh readers have been tested on real tool output.
+- Tested in Chrome, Firefox 88 and WebKit. Firefox 88 cannot open `.gz` files, so unpack them first.
+
+## Licence note
+
+The bundled playbook commands come mainly from [HackTricks](https://book.hacktricks.wiki) and are licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): non-commercial use only, with attribution. To build without them:
+
+```
+python3 build.py --no-playbooks
+```
+
 
 ## Finding your way
 
